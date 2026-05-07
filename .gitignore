@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.venv
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data & Models
+# data/*.csv
+# models/*.joblib
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+scratch/
+.gemini/
+ui_walkthrough.md
+deployment_guide.md
+count_amenities.py
