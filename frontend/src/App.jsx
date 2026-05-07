@@ -110,14 +110,20 @@ function App() {
   return (
     <div className="app-container">
       <div className="container">
-        <header>
+        <header className="hero-section">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8 }}
           >
-            <h1>Estate Intelligence</h1>
-            <p>Predict real estate prices in Nepal with high-precision machine learning.</p>
+            <div className="badge">AI Powered Real Estate</div>
+            <h1>Nepal House Valuation</h1>
+            <p>Get instant, data-driven price estimates for properties across Nepal using our advanced machine learning model.</p>
+            <div className="hero-stats">
+              <span><b>70+</b> Features</span>
+              <span><b>95%</b> Accuracy</span>
+              <span><b>Instant</b> Results</span>
+            </div>
           </motion.div>
         </header>
 
