@@ -7,12 +7,16 @@ from typing import List
 
 from fastapi.middleware.cors import CORSMiddleware
 
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+import os
+
 app = FastAPI(title="Nepal House Price Predictor")
 
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # For development, allow all origins
+    allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -22,6 +26,15 @@ app.add_middleware(
 model = joblib.load("models/nepal_house_model.joblib")
 model_features = joblib.load("models/model_features.joblib")
 
+# 2. Serve Static Files (The React Build)
+# We check if the dist folder exists first
+frontend_path = "frontend/dist"
+if os.path.exists(frontend_path):
+    app.mount("/assets", StaticFiles(directory=f"{frontend_path}/assets"), name="assets")
+
+    @app.get("/")
+    def serve_frontend():
+        return FileResponse(f"{frontend_path}/index.html")
 
 # 2. Define the Request Body
 class HouseRequest(BaseModel):
@@ -41,9 +54,6 @@ def format_nepali_price(amount):
     else:
         return f"{amount:,.2f}"
 
-@app.get("/")
-def home():
-    return {"message": "Nepal House Price Prediction API is Running"}
 
 @app.post("/predict")
 def predict_price(house: HouseRequest):
