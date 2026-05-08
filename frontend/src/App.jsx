@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_URL = "https://house-price-prediction-k53d.onrender.com" || 'http://localhost:8000';
 
 const AMENITY_GROUPS = {
   Essential: [
