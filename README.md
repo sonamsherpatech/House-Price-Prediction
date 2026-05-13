@@ -55,16 +55,6 @@ npm install
 # Run the dev server
 npm run dev
 ```
-Open your browser at `http://localhost:5173`.
-
-## ☁️ Deployment
-
-This project is configured for easy deployment on **Render**.
-
-1. Create a **Blueprint** on Render using the included `render.yaml`.
-2. Connect your GitHub repository.
-3. Set the `VITE_API_URL` environment variable in the frontend service settings to point to your backend URL.
-
 ## 📁 Project Structure
 
 ```text
@@ -74,7 +64,6 @@ This project is configured for easy deployment on **Render**.
 │   └── dist/           # Production Build
 ├── models/             # Trained .joblib models
 ├── main.py             # FastAPI API Entry
-├── render.yaml         # Deployment Blueprint
 └── requirements.txt    # Python Dependencies
 ```
 
